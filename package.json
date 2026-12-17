@@ -1,0 +1,11 @@
+{
+  "name": "freeworktools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FreeWorkTools - free browser-based PDF, image, writing and calculator tools",
+  "scripts": {
+    "build": "node build_site.js",
+    "test": "node tests/test_site_integrity.js && node tests/test_garble_fix.js && node tests/test_ocr_languages.js && node tests/check_modules.js && node tests/test_text_service.js && node tests/test_calculator_service.js && node tests/test_language_service.js && node tests/test_pdf_merge.js"
+  },
+  "engines": { "node": ">=18" }
+}

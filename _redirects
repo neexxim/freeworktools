@@ -1,0 +1,15 @@
+# Netlify Redirects configuration
+# Canonical directory handling
+/tools           /tools/           301!
+/tools/          /tools/index.html 200
+
+# Convenient tool aliases
+/text-to-image            /tools/image-to-text.html 301
+/tools/text-to-image      /tools/image-to-text.html 301
+/tools/text-to-image.html /tools/image-to-text.html 301
+/pdf-to-image             /tools/pdf-to-jpg.html    301
+/tools/pdf-to-image       /tools/pdf-to-jpg.html    301
+/tools/pdf-to-image.html  /tools/pdf-to-jpg.html    301
+
+# Custom 404 Error handling
+/*               /404.html         404

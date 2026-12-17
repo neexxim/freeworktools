@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node build_site.js",
+  "outputDirectory": ".",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/text-to-image", "destination": "/tools/image-to-text.html", "permanent": true },
+    { "source": "/tools/text-to-image", "destination": "/tools/image-to-text.html", "permanent": true },
+    { "source": "/tools/text-to-image.html", "destination": "/tools/image-to-text.html", "permanent": true },
+    { "source": "/pdf-to-image", "destination": "/tools/pdf-to-jpg.html", "permanent": true },
+    { "source": "/tools/pdf-to-image", "destination": "/tools/pdf-to-jpg.html", "permanent": true },
+    { "source": "/tools/pdf-to-image.html", "destination": "/tools/pdf-to-jpg.html", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/js/vendor/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    }
+  ]
+}
