@@ -24,6 +24,29 @@ function fullTitle(raw) {
 }
 
 const BASE_DIR = __dirname;
+
+// Generated page folders may not exist in a fresh checkout (e.g. after a partial GitHub upload)
+['tools', 'guides', 'pages', 'assets'].forEach((d) => fs.mkdirSync(path.join(BASE_DIR, d), { recursive: true }));
+
+// Core static files that are NOT generated. If any are missing the GitHub upload is incomplete.
+const REQUIRED_FILES = [
+  'favicon.svg', 'css/main.css', 'css/tools.css', 'js/main.js', 'js/search.js',
+  'js/services/ocrservice.js', 'js/services/imageservice.js', 'js/services/pdftextutils.js',
+  'js/vendor/pdf.min.js', 'js/vendor/pdf.worker.min.js', 'js/vendor/tesseract.min.js',
+  'js/vendor/tesseract/worker.min.js', 'js/vendor/tesseract/core/tesseract-core-lstm.wasm.js',
+  'js/vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js', 'js/ocr-languages.json',
+  'assets/og-image.png', 'site-url.js', 'build_tools_data.js', 'build_guides_data.js', 'build_seo_content.js'
+];
+const missingCore = REQUIRED_FILES.filter((f) => !fs.existsSync(path.join(BASE_DIR, f)));
+if (missingCore.length) {
+  console.error('\nBUILD STOPPED: these required files are missing from the repository:\n  - ' + missingCore.join('\n  - '));
+  console.error('\nYour GitHub upload is incomplete (the GitHub website drops files when a folder has many files).');
+  console.error('Upload the project again with GitHub Desktop or git so every file and folder is included.\n');
+  process.exit(1);
+}
+const langDir = path.join(BASE_DIR, 'js/vendor/tesseract/lang');
+const langCount = fs.existsSync(langDir) ? fs.readdirSync(langDir).filter((f) => f.endsWith('.gz')).length : 0;
+if (langCount < 93) console.warn(`Warning: only ${langCount} of 93 OCR language files found; missing languages will download from the public CDN.`);
 const { resolveSiteUrl } = require('./site-url.js');
 const SITE_URL = resolveSiteUrl();
 const SITE_HOST = SITE_URL.replace(/^https?:\/\//, '');
